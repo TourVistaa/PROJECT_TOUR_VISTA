@@ -155,6 +155,29 @@ body {
     transition: transform 0.2s, background 0.25s;
 }
 
+.tv-btn-pink-second {
+    background: var(--tv-pink);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 24px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(247, 37, 133, 0.3);
+    transition: transform 0.2s, background 0.25s;
+    transform: translateY(100px);
+}
+.tv-btn-pink-second:hover {
+    background: var(--tv-pink-hover);
+    color: #fff;
+    /* Sobe 2px em relação aos 20px iniciais (20px - 2px = 18px) */
+    transform: translateY(58px);
+}
 .tv-btn-pink:hover {
     background: var(--tv-pink-hover);
     color: #fff;
@@ -202,8 +225,8 @@ body {
 }
 
 .tv-card-ny {
-    width: 44%;
-    height: 210px;
+    width: 45%;
+    height: 240px;
     top: 0;
     left: 6%;
     background: #2b7de9;
@@ -211,7 +234,7 @@ body {
 
 .tv-card-rj {
     width: 46%;
-    height: 310px;
+    height: 320px;
     top: 15px;
     right: 2%;
 }
@@ -249,7 +272,7 @@ body {
 
 .tv-badge-rj {
     bottom: 50px;
-    right: -2%;
+    right: 15%;
 }
 
 .tv-icon {
@@ -274,7 +297,7 @@ body {
 
 .tv-icon-plane {
     background: var(--tv-purple);
-    top: 110px;
+    top: 90px;
     right: -1%;
 }
 
