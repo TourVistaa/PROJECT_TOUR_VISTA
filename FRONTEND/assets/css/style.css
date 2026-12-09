@@ -481,6 +481,7 @@ body {
     color: #999999;
     font-weight: 500;
 }
+/*SEGUNDA CLASSE DE GUIAS
 
 /* Botão Roxo (Preço / Ver Guia) */
 .tv-price-pill {
@@ -500,6 +501,42 @@ body {
     background: #560bad;
     transform: translateY(-2px);
 }
+.tv-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+    transform: none;
+}
+
+.tv-grid-4 .tv-dest-card {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    flex: none;
+    opacity: 1;
+    filter: none;
+}
+
+.tv-grid-4 .tv-dest-img img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+@media (max-width: 992px) {
+    .tv-grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .tv-grid-4 {
+        grid-template-columns: 1fr;
+    }
+}
+
 
 /* =========================================================
    FOOTER TOUVISTA
