@@ -36,15 +36,15 @@
 
                 <div class="collapse navbar-collapse justify-content-center" id="touvistaNav">
                     <ul class="navbar-nav gap-4">
-                        <li class="nav-item"><a class="nav-link active" href="index.html">HOME</a></li>
-                        <li class="nav-item"><a class="nav-link" href="Guia_de_Viagem.html">GUIA DE VIAGEM</a></li>
-                        <li class="nav-item"><a class="nav-link" href="Atracoes.html">ATRAÇÕES</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="index.php">HOME</a></li>
+                        <li class="nav-item"><a class="nav-link" href="Guia_de_Viagem.php">GUIA DE VIAGEM</a></li>
+                        <li class="nav-item"><a class="nav-link" href="Atracoes.php">ATRAÇÕES</a></li>
                     </ul>
                 </div>
 
                 <div class="d-none d-lg-flex align-items-center gap-3">
                     <a href="#login" class="tv-login">ENTRAR</a>
-                    <a href="#signup" class="tv-signup">INICIAR SECÇÃO</a>
+                    <a href="#signup" class="tv-signup">INICIAR SECCÃO</a>
                 </div>
 
             </nav>
@@ -59,7 +59,7 @@
                     <label for="tv-destino">DESTINO <i class="fas fa-chevron-down ms-1"></i></label>
                     <input id="tv-destino" type="text" placeholder="Para onde quer ir?">
                 </div>
-                
+
                 <div class="col-md-3 text-end">
                     <button type="submit" class="tv-btn-pink w-100">
                         <i class="fas fa-search me-2"></i> BUSCAR
@@ -178,7 +178,7 @@
 
                         <article class="tv-dest-card">
                             <div class="tv-dest-img">
-                                <img src="https://cafeviagem.com/wp-content/uploads/2025/10/Porto-Portugal-Ponte-D.-Luis-I-10.jpg"
+                                <img src="https://www.movingtoportugal.pt/wp-content/uploads/2020/11/Guia_ferias_Portugal_630_420.jpg"
                                     alt="Porto">
                             </div>
                             <div class="tv-dest-body">
@@ -202,7 +202,7 @@
 
                         <article class="tv-dest-card">
                             <div class="tv-dest-img">
-                                <img src="https://visitsintra.travel/images/ver/monumentos/palacio_pena/palacio_da_pena.jpg"
+                                <img src="https://www.melhoresdestinos.com.br/wp-content/uploads/2021/06/algarve-portugal-benagil-capa.jpg"
                                     alt="Sintra">
                             </div>
                             <div class="tv-dest-body">
@@ -225,7 +225,7 @@
 
                         <article class="tv-dest-card">
                             <div class="tv-dest-img">
-                                <img src="https://visitecoimbra.pt/wp-content/uploads/2024/12/TORRE-1.jpg"
+                                <img src="https://midias-turismo.eurodicas.com.br/wp-content/uploads/2025/02/o-que-fazer-em-aveiro-1.jpg.webp"
                                     alt="Coimbra">
                             </div>
                             <div class="tv-dest-body">
@@ -248,7 +248,7 @@
 
                         <article class="tv-dest-card">
                             <div class="tv-dest-img">
-                                <img src="https://www.visitevora.net/wp-content/uploads/2014/01/templo-romano-evora.jpg" alt="Évora">
+                                <img src="https://lpm.world/wp-content/uploads/2022/08/tomar.jpg" alt="Évora">
                             </div>
                             <div class="tv-dest-body">
                                 <div class="tv-dest-left">
@@ -268,7 +268,7 @@
                     <div class="col-lg-3 col-md-6 col-12">
                         <article class="tv-dest-card">
                             <div class="tv-dest-img">
-                                <img src="https://madeira.best/storage/uploads/tinymce/funchal%20city,%20madeira%20island_1.jpg"
+                                <img src="https://www.movingtoportugal.pt/wp-content/uploads/2020/11/Guia_ferias_Portugal_630_420.jpg"
                                     alt="Madeira">
                             </div>
                             <div class="tv-dest-body">
@@ -292,7 +292,7 @@
 
                         <article class="tv-dest-card">
                             <div class="tv-dest-img">
-                                <img src="https://www.futurismo.pt/wp-content/uploads/2023/04/Alexandre-Balas-Sao-Miguel-Sete-Cidades.jpg"
+                                <img src="https://www.melhoresdestinos.com.br/wp-content/uploads/2021/06/algarve-portugal-benagil-capa.jpg"
                                     alt="Açores">
                             </div>
                             <div class="tv-dest-body">
@@ -314,7 +314,7 @@
 
                         <article class="tv-dest-card">
                             <div class="tv-dest-img">
-                                <img src="https://bomjesus.pt/wp-content/uploads/2019/07/DSC0566.jpg"
+                                <img src="https://midias-turismo.eurodicas.com.br/wp-content/uploads/2025/02/o-que-fazer-em-aveiro-1.jpg.webp"
                                     alt="Braga">
                             </div>
                             <div class="tv-dest-body">
@@ -336,7 +336,7 @@
 
                         <article class="tv-dest-card">
                             <div class="tv-dest-img">
-                                <img src="https://dedmundoafora.com.br/wp-content/uploads/2021/05/Praia_do_NorteNazare_-21_50656467151.jpg" alt="Nazaré">
+                                <img src="https://lpm.world/wp-content/uploads/2022/08/tomar.jpg" alt="Nazaré">
                             </div>
                             <div class="tv-dest-body">
                                 <div class="tv-dest-left">
@@ -357,80 +357,12 @@
             </div>
 
         </section>
+    </div>
+    
+    <?php include 'footer.php'; ?>
 
-        <footer class="tv-footer">
-            <div class="container">
-                <div class="row gy-4 justify-content-between">
-                    <!-- Coluna 1: Marca e Descrição -->
-                    <div class="col-lg-4 col-md-6">
-                        <a class="tv-footer-logo" href="index.html">
-                            TOURV<span class="tv-plane"><i class="fas fa-paper-plane"></i></span>STA
-                        </a>
-                        <p class="tv-footer-desc mt-3">
-                            Planeie a sua próxima aventura, explore guias criados por viajantes reais e descubra os
-                            destinos
-                            mais incríveis do mundo com facilidade.
-                        </p>
-                        <div class="tv-footer-social mt-4">
-                            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                            <a href="#" aria-label="Twitter / X"><i class="fab fa-twitter"></i></a>
-                            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-                        </div>
-                    </div>
 
-                    <!-- Coluna 2: Navegação -->
-                    <div class="col-lg-2 col-md-6 col-6">
-                        <h4 class="tv-footer-heading">Explorar</h4>
-                        <ul class="tv-footer-links">
-                            <li><a href="#home">Início</a></li>
-                            <li><a href="#atracoes">Locais Mais Visitados</a></li>
-                            <li><a href="#guia-de-viagem">Guias Públicos</a></li>
-                            <li><a href="#login">Entrar na Conta</a></li>
-                        </ul>
-                    </div>
-
-                    <!-- Coluna 3: Destinos Populares -->
-                    <div class="col-lg-2 col-md-6 col-6">
-                        <h4 class="tv-footer-heading">Destinos</h4>
-                        <ul class="tv-footer-links">
-                            <li><a href="#atracoes">LISBOA</a></li>
-                            <li><a href="#atracoes">ALGARVE</a></li>
-                            <li><a href="#atracoes">AVEIRO</a></li>
-                            <li><a href="#atracoes">TOMAR</a></li>
-                        </ul>
-                    </div>
-
-                    <!-- Coluna 4: Suporte -->
-                    <div class="col-lg-3 col-md-6">
-                        <h4 class="tv-footer-heading">Suporte & Legal</h4>
-                        <ul class="tv-footer-links">
-                            <li><a href="#">Perguntas Frequentes</a></li>
-                            <li><a href="#">Termos e Condições</a></li>
-                            <li><a href="#">Política de Privacidade</a></li>
-                            <li><a href="#">Fale Connosco</a></li>
-                        </ul>
-                    </div>
-                </div>
-
-                <hr class="tv-footer-divider my-4">
-
-                <div class="row align-items-center">
-                    <div class="col-md-6 text-center text-md-start">
-                        <p class="tv-footer-copy mb-0">
-                            &copy;
-                            <script>document.write(new Date().getFullYear());</script> <strong>Tourvista</strong>. Todos
-                            os
-                            direitos reservados.
-                        </p>
-                    </div>
-                    <div class="col-md-6 text-center text-md-end mt-2 mt-md-0">
-                        <span class="tv-footer-tagline">Feito para quem ama viajar <i class="fas fa-heart"></i></span>
-                    </div>
-                </div>
-            </div>
-        </footer>
-        <!-- Bootstrap 5 JS -->
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
