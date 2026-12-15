@@ -102,7 +102,7 @@
                             ser descoberta. Com o TourVista, explore lugares incríveis, descubra novas culturas e
                             transforme as suas ideias em roteiros personalizados.
                         </p>
-                        <a href="#Atracoes.html" class="tv-btn-pink tv-btn-lg">
+                        <a href="Atracoes.php" class="tv-btn-pink tv-btn-lg">
                             <i class="fas fa-globe-americas me-2"></i> EXPLORAR DESTINOS
                         </a>
                     </div>
@@ -206,7 +206,7 @@
                     <!-- Card 3 -->
                     <article class="tv-dest-card">
                         <div class="tv-dest-img">
-                            <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/32/7c/4f/7a/caption.jpg?w=500&h=400&s=1"
+                            <img src="https://www.trotop.be/wp-content/uploads/2025/06/Cascais-Downtown.jpg"
                                 alt="CASCAIS">
                         </div>
                         <div class="tv-dest-body">
