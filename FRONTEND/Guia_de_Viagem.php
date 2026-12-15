@@ -44,7 +44,7 @@
 
                 <div class="d-none d-lg-flex align-items-center gap-3">
                     <a href="#login" class="tv-login">ENTRAR</a>
-                    <a href="#signup" class="tv-signup">INICIAR SECCÃO</a>
+                    <a href="#signup" class="tv-signup">INICIAR SECÇÃO</a>
                 </div>
 
             </nav>
@@ -178,7 +178,7 @@
 
                         <article class="tv-dest-card">
                             <div class="tv-dest-img">
-                                <img src="https://www.movingtoportugal.pt/wp-content/uploads/2020/11/Guia_ferias_Portugal_630_420.jpg"
+                                <img src="https://cafeviagem.com/wp-content/uploads/2025/10/Porto-Portugal-Ponte-D.-Luis-I-10.jpg"
                                     alt="Porto">
                             </div>
                             <div class="tv-dest-body">
@@ -202,7 +202,7 @@
 
                         <article class="tv-dest-card">
                             <div class="tv-dest-img">
-                                <img src="https://www.melhoresdestinos.com.br/wp-content/uploads/2021/06/algarve-portugal-benagil-capa.jpg"
+                                <img src="https://visitsintra.travel/images/ver/monumentos/palacio_pena/palacio_da_pena.jpg"
                                     alt="Sintra">
                             </div>
                             <div class="tv-dest-body">
@@ -225,7 +225,7 @@
 
                         <article class="tv-dest-card">
                             <div class="tv-dest-img">
-                                <img src="https://midias-turismo.eurodicas.com.br/wp-content/uploads/2025/02/o-que-fazer-em-aveiro-1.jpg.webp"
+                                <img src="https://visitecoimbra.pt/wp-content/uploads/2024/12/TORRE-1.jpg"
                                     alt="Coimbra">
                             </div>
                             <div class="tv-dest-body">
@@ -248,7 +248,7 @@
 
                         <article class="tv-dest-card">
                             <div class="tv-dest-img">
-                                <img src="https://lpm.world/wp-content/uploads/2022/08/tomar.jpg" alt="Évora">
+                                <img src="https://www.visitevora.net/wp-content/uploads/2014/01/templo-romano-evora.jpg" alt="Évora">
                             </div>
                             <div class="tv-dest-body">
                                 <div class="tv-dest-left">
@@ -268,7 +268,7 @@
                     <div class="col-lg-3 col-md-6 col-12">
                         <article class="tv-dest-card">
                             <div class="tv-dest-img">
-                                <img src="https://www.movingtoportugal.pt/wp-content/uploads/2020/11/Guia_ferias_Portugal_630_420.jpg"
+                                <img src="https://madeira.best/storage/uploads/tinymce/funchal%20city,%20madeira%20island_1.jpg"
                                     alt="Madeira">
                             </div>
                             <div class="tv-dest-body">
@@ -292,7 +292,7 @@
 
                         <article class="tv-dest-card">
                             <div class="tv-dest-img">
-                                <img src="https://www.melhoresdestinos.com.br/wp-content/uploads/2021/06/algarve-portugal-benagil-capa.jpg"
+                                <img src="https://www.futurismo.pt/wp-content/uploads/2023/04/Alexandre-Balas-Sao-Miguel-Sete-Cidades.jpg"
                                     alt="Açores">
                             </div>
                             <div class="tv-dest-body">
@@ -314,7 +314,7 @@
 
                         <article class="tv-dest-card">
                             <div class="tv-dest-img">
-                                <img src="https://midias-turismo.eurodicas.com.br/wp-content/uploads/2025/02/o-que-fazer-em-aveiro-1.jpg.webp"
+                                <img src="https://bomjesus.pt/wp-content/uploads/2019/07/DSC0566.jpg"
                                     alt="Braga">
                             </div>
                             <div class="tv-dest-body">
@@ -336,7 +336,7 @@
 
                         <article class="tv-dest-card">
                             <div class="tv-dest-img">
-                                <img src="https://lpm.world/wp-content/uploads/2022/08/tomar.jpg" alt="Nazaré">
+                                <img src="https://dedmundoafora.com.br/wp-content/uploads/2021/05/Praia_do_NorteNazare_-21_50656467151.jpg" alt="Nazaré">
                             </div>
                             <div class="tv-dest-body">
                                 <div class="tv-dest-left">
