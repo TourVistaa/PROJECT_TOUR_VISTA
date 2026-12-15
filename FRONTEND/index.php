@@ -118,7 +118,7 @@
                                     alt="ALGARVE">
                             </div>
                             <div class="tv-card tv-card-world">
-                                <img src="https://cdn.sanity.io/images/mkg24y51/production/bda8bd44680c1464c39316e79532248382aa8583-1000x668.webp/panoramica-tomar.webp?w=1280&fm=webp&q=100&auto=format%22.jpg"
+                                <img src="https://media.timeout.com/images/106293053/750/422/image.jpg"
                                     alt="TOMAR">
                             </div>
  
@@ -166,7 +166,7 @@
                 <div class="tv-cards-track">
  
                     <!-- Card 1 -->
-                    <article class="tv-dest-card is-faded">
+                    <article class="tv-dest-card ">
                         <div class="tv-dest-img">
                             <img src="https://www.viagensecaminhos.com/wp-content/uploads/2020/06/algar-de-benagil.jpg"
                                 alt="ALGARVE">
@@ -206,7 +206,7 @@
                     <!-- Card 3 -->
                     <article class="tv-dest-card">
                         <div class="tv-dest-img">
-                            <img src="https://cdn.getyourguide.com/image/format=auto%2Cfit=crop%2Cgravity=auto%2Cquality=60%2Cwidth=400%2Cheight=265%2Cdpr=2/tour_img/e06d775a7d50af60ff86244f8c3bc8827f9fd09cc3bb32691f75338eddbc3d48.png%22
+                            <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/32/7c/4f/7a/caption.jpg?w=500&h=400&s=1"
                                 alt="CASCAIS">
                         </div>
                         <div class="tv-dest-body">
@@ -317,7 +317,7 @@
                     </article>
  
                     <!-- Guia 4 -->
-                    <article class="tv-dest-card is-faded">
+                    <article class="tv-dest-card ">
                         <div class="tv-dest-img">
                             <img src="https://lpm.world/wp-content/uploads/2022/08/tomar.jpg" alt="New York">
                         </div>
