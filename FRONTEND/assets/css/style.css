@@ -169,18 +169,18 @@ body {
     align-items: center;
     justify-content: center;
     box-shadow: 0 8px 20px rgba(247, 37, 133, 0.3);
-    transition: background 0.25s, box-shadow 0.2s !important;
-    transform: none !important;
-    animation: none !important;
+    transition: transform 0.2s, background 0.25s;
+    transform: translateY(100px);
 }
-
-.tv-btn-pink-second:hover,
-.tv-btn-pink-second:focus,
-.tv-btn-pink-second:active {
+.tv-btn-pink-second:hover {
+    background: var(--tv-pink-hover);
     color: #fff;
-    transform: none !important;
-    animation: none !important;
-    box-shadow: 0 10px 24px rgba(247, 37, 133, 0.38);
+    /* Sobe 2px em relação aos 20px iniciais (20px - 2px = 18px) */
+    transform: translateY(58px);
+    
+}
+.tv-btn-pink:hover {
+    background: var(--tv-pink-hover);
 }
 
 .tv-btn-lg {
@@ -637,15 +637,4 @@ body {
 .tv-footer-tagline i {
     color: var(--tv-pink);
     margin-left: 3px;
-}
-
-/* Travar o botão Planejar Nova Viagem no header */
-.touvista-header .tv-btn-pink-second,
-.touvista-header .tv-btn-pink-second:hover,
-.touvista-header .tv-btn-pink-second:focus,
-.touvista-header .tv-btn-pink-second:active {
-    position: static !important;
-    transform: none !important;
-    animation: none !important;
-    transition: background 0.25s, box-shadow 0.2s !important;
 }
