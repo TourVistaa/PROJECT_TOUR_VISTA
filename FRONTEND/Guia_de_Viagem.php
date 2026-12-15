@@ -41,12 +41,6 @@
                         <li class="nav-item"><a class="nav-link" href="Atracoes.php">ATRAÇÕES</a></li>
                     </ul>
                 </div>
-
-                <div class="d-none d-lg-flex align-items-center gap-3">
-                    <a href="#login" class="tv-login">ENTRAR</a>
-                    <a href="#signup" class="tv-signup">INICIAR SECÇÃO</a>
-                </div>
-
             </nav>
         </div>
     </header>
