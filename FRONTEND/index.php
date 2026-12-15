@@ -50,9 +50,10 @@
                     </div>
  
                     <div class="d-none d-lg-flex align-items-center gap-3">
-                        <a href="#login" class="tv-login">ENTRAR</a>
-                        <a href="#signup" class="tv-signup">INICIAR SECÇÃO</a>
+                        <a href="login/index.php?modo=entrar" class="tv-login">ENTRAR</a>
+                        <a href="login/index.php?modo=registar" class="tv-signup">INICIAR SECÇÃO</a>
                     </div>
+
                     <div class="mt-2">
                         <a href="#Atracoes.html" class="tv-btn-pink-second">
                         <i class="fas fa-plus me-2"></i> Planejar Nova Viagem
