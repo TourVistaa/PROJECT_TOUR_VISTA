@@ -22,6 +22,41 @@
  
  
 <body>
+
+<!-- Header -->
+        <header class="touvista-header py-4">
+            <div class="container">
+                <nav class="navbar navbar-expand-lg">
+                    <a class="navbar-brand touvista-logo" href="index.html">
+                        TOURV<span class="tv-plane"><i class="fas fa-paper-plane"></i></span>STA
+                    </a>
+ 
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#touvistaNav"
+                        aria-controls="touvistaNav" aria-expanded="false" aria-label="Alternar navegação">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+ 
+                    <div class="collapse navbar-collapse justify-content-center" id="touvistaNav">
+                        <ul class="navbar-nav gap-4">
+                            <li class="nav-item"><a class="nav-link " href="index.php">HOME</a></li>
+                            <li class="nav-item"><a class="nav-link" href="Guia_de_Viagem.php">GUIA DE VIAGEM</a></li>
+                            <li class="nav-item"><a class="nav-link active" href="Atracoes.php">ATRAÇÕES</a></li>
+                        </ul>
+                    </div>
+ 
+                    <div class="d-none d-lg-flex align-items-center gap-3">
+                        <a href="#login" class="tv-login">ENTRAR</a>
+                        <a href="#signup" class="tv-signup">INICIAR SECÇÃO</a>
+                    </div>
+ 
+                    <div class="mt-2">
+                        <a href="#Atracoes.html" class="tv-btn-pink-second">
+                            <i class="fas fa-globe-americas me-2"></i> Planejar Nova Viagem
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </header>
    
  <!-- SECÇÃO 1: Locais Mais Visitados -->
         <section id="atracoes" class="tv-carousel-section py-5">
@@ -37,7 +72,7 @@
                 <div class="tv-cards-track">
  
                     <!-- Card 1 -->
-                    <article class="tv-dest-card is-faded">
+                    <article class="tv-dest-card">
                         <div class="tv-dest-img">
                             <img src="https://www.viagensecaminhos.com/wp-content/uploads/2020/06/algar-de-benagil.jpg"
                                 alt="ALGARVE">
@@ -77,7 +112,7 @@
                     <!-- Card 3 -->
                     <article class="tv-dest-card">
                         <div class="tv-dest-img">
-                            <img src="https://cdn.getyourguide.com/image/format=auto%2Cfit=crop%2Cgravity=auto%2Cquality=60%2Cwidth=400%2Cheight=265%2Cdpr=2/tour_img/e06d775a7d50af60ff86244f8c3bc8827f9fd09cc3bb32691f75338eddbc3d48.png%22
+                            <img src="https://www.trotop.be/wp-content/uploads/2025/06/Cascais-Downtown.jpg"
                                 alt="CASCAIS">
                         </div>
                         <div class="tv-dest-body">
@@ -93,7 +128,7 @@
                         </div>
                     </article>
  
-                    <!-- Card 4 (Com Badge PROMO) -->
+                    <!-- Card 4  -->
                     <article class="tv-dest-card">
  
                         <div class="tv-dest-img">

@@ -36,8 +36,8 @@
 
                 <div class="collapse navbar-collapse justify-content-center" id="touvistaNav">
                     <ul class="navbar-nav gap-4">
-                        <li class="nav-item"><a class="nav-link active" href="index.php">HOME</a></li>
-                        <li class="nav-item"><a class="nav-link" href="Guia_de_Viagem.php">GUIA DE VIAGEM</a></li>
+                        <li class="nav-item"><a class="nav-link " href="index.php">HOME</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="Guia_de_Viagem.php">GUIA DE VIAGEM</a></li>
                         <li class="nav-item"><a class="nav-link" href="Atracoes.php">ATRAÇÕES</a></li>
                     </ul>
                 </div>
