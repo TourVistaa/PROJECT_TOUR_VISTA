@@ -56,9 +56,10 @@
  
                     <div class="mt-2">
                         <a href="#Atracoes.html" class="tv-btn-pink-second">
-                            <i class="fas fa-globe-americas me-2"></i> Planejar Nova Viagem
+                        <i class="fas fa-plus me-2"></i> Planejar Nova Viagem
                         </a>
                     </div>
+
                 </nav>
             </div>
         </header>
