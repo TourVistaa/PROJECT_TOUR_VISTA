@@ -1,7 +1,8 @@
 <?php
-// Permite abrir diretamente no modo "entrar" ou "registar" via URL: ?modo=entrar ou ?modo=registar
+// frontend/login/index.php
 $modo = $_GET['modo'] ?? 'entrar';
 $modo = in_array($modo, ['entrar', 'registar'], true) ? $modo : 'entrar';
+$erro = isset($_GET['erro']) ? trim((string) $_GET['erro']) : '';
 ?>
 <!DOCTYPE html>
 <html lang="pt-PT">
@@ -29,7 +30,15 @@ $modo = in_array($modo, ['entrar', 'registar'], true) ? $modo : 'entrar';
       </div>
 
       <!-- Formulário de Entrar -->
-      <form id="form-entrar" class="formulario <?= $modo === 'entrar' ? 'visivel' : '' ?>" method="post" action="#" novalidate>
+      <form
+        id="form-entrar"
+        class="formulario <?= $modo === 'entrar' ? 'visivel' : '' ?>"
+        method="post"
+        action="../../backend/auth/processar_login.php"
+        novalidate
+      >
+        <input type="hidden" name="acao" value="entrar" />
+
         <h1>Bem-vindo de volta</h1>
         <p class="subtitulo">Aceda às suas viagens e planos na TOURVISTA.</p>
 
@@ -46,13 +55,23 @@ $modo = in_array($modo, ['entrar', 'registar'], true) ? $modo : 'entrar';
           </div>
         </div>
 
-        <p class="mensagem-feedback" id="feedback-entrar" role="alert"></p>
+        <p class="mensagem-feedback" id="feedback-entrar" role="alert">
+          <?= $modo === 'entrar' && $erro !== '' ? htmlspecialchars($erro, ENT_QUOTES, 'UTF-8') : '' ?>
+        </p>
 
         <button type="submit" class="btn-primario">Entrar</button>
       </form>
 
       <!-- Formulário de Registo / Criar Conta -->
-      <form id="form-registar" class="formulario <?= $modo === 'registar' ? 'visivel' : '' ?>" method="post" action="#" novalidate>
+      <form
+        id="form-registar"
+        class="formulario <?= $modo === 'registar' ? 'visivel' : '' ?>"
+        method="post"
+        action="../../backend/auth/processar_login.php"
+        novalidate
+      >
+        <input type="hidden" name="acao" value="registar" />
+
         <h1>Crie a sua conta</h1>
         <p class="subtitulo">Comece a planejar novas viagens com a TOURVISTA.</p>
 
@@ -74,7 +93,9 @@ $modo = in_array($modo, ['entrar', 'registar'], true) ? $modo : 'entrar';
           </div>
         </div>
 
-        <p class="mensagem-feedback" id="feedback-registar" role="alert"></p>
+        <p class="mensagem-feedback" id="feedback-registar" role="alert">
+          <?= $modo === 'registar' && $erro !== '' ? htmlspecialchars($erro, ENT_QUOTES, 'UTF-8') : '' ?>
+        </p>
 
         <button type="submit" class="btn-primario">Criar conta</button>
       </form>

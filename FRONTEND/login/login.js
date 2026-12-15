@@ -35,47 +35,50 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Validação básica no envio de "Entrar"
+  // Validação no envio de "Entrar"
   formEntrar.addEventListener("submit", (evento) => {
-    evento.preventDefault();
     const email = document.getElementById("login-email").value.trim();
     const senha = document.getElementById("login-senha").value;
 
     if (!email || !email.includes("@")) {
+      evento.preventDefault();
       feedbackEntrar.textContent = "Introduza um endereço de e-mail válido.";
       return;
     }
 
     if (!senha) {
+      evento.preventDefault();
       feedbackEntrar.textContent = "Introduza a sua palavra-passe.";
       return;
     }
 
-    feedbackEntrar.textContent = "Campos validados! Próximo passo: ligar ao backend PHP.";
+    feedbackEntrar.textContent = "";
   });
 
-  // Validação básica no envio de "Criar conta"
+  // Validação no envio de "Criar conta"
   formRegistar.addEventListener("submit", (evento) => {
-    evento.preventDefault();
     const nome = document.getElementById("registo-nome").value.trim();
     const email = document.getElementById("registo-email").value.trim();
     const senha = document.getElementById("registo-senha").value;
 
     if (nome.length < 2) {
+      evento.preventDefault();
       feedbackRegistar.textContent = "Indique o seu nome.";
       return;
     }
 
     if (!email || !email.includes("@")) {
+      evento.preventDefault();
       feedbackRegistar.textContent = "Introduza um endereço de e-mail válido.";
       return;
     }
 
     if (senha.length < 6) {
+      evento.preventDefault();
       feedbackRegistar.textContent = "A palavra-passe deve ter pelo menos 6 caracteres.";
       return;
     }
 
-    feedbackRegistar.textContent = "Dados validados! Próximo passo: ligar ao backend PHP.";
+    feedbackRegistar.textContent = "";
   });
 });
