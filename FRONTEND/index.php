@@ -1,3 +1,9 @@
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+$utilizadorAtual = $_SESSION['utilizador'] ?? null;
+?>
 <!doctype html>
 <html class="no-js" lang="pt">
  
@@ -50,8 +56,15 @@
                     </div>
  
                     <div class="d-none d-lg-flex align-items-center gap-3">
-                        <a href="login/index.php?modo=entrar" class="tv-login">ENTRAR</a>
-                        <a href="login/index.php?modo=registar" class="tv-signup">INICIAR SECÇÃO</a>
+                        <?php if ($utilizadorAtual): ?>
+                            <span class="tv-usuario">
+                                Olá, <?= htmlspecialchars($utilizadorAtual['nome'], ENT_QUOTES, 'UTF-8') ?>
+                            </span>
+                            <a href="../backend/auth/logout.php" class="tv-signup">SAIR</a>
+                        <?php else: ?>
+                            <a href="login/index.php?modo=entrar" class="tv-login">ENTRAR</a>
+                            <a href="login/index.php?modo=registar" class="tv-signup">INICIAR SECÇÃO</a>
+                        <?php endif; ?>
                     </div>
 
                     <div class="mt-2">
