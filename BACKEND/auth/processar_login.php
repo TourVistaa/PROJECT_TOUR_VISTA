@@ -37,7 +37,7 @@ if ($acao === 'registar') {
     }
 
     // Verifica se já existe um utilizador com este e-mail
-    $stmt = $pdo->prepare('SELECT id FROM Utilizador WHERE email = :email LIMIT 1');
+    $stmt = $pdo->prepare('SELECT id_utilizador FROM utilizador WHERE email = :email LIMIT 1');
     $stmt->execute(['email' => $email]);
     if ($stmt->fetch()) {
         voltarComErro('registar', 'Já existe uma conta registada com este e-mail.');
@@ -47,15 +47,15 @@ if ($acao === 'registar') {
 
     // Insere novo utilizador com perfil VIAJANTE e estado ativo
     $stmtInsert = $pdo->prepare(
-        'INSERT INTO Utilizador (nome, email, password_hash, tipo_utilizador, estado_conta)
-         VALUES (:nome, :email, :password_hash, :tipo_utilizador, :estado_conta)'
+        'INSERT INTO utilizador (nome, email, password_hash, tipo_perfil, ativo)
+         VALUES (:nome, :email, :password_hash, :tipo_perfil, :ativo)'
     );
     $stmtInsert->execute([
         'nome' => $nome,
         'email' => $email,
         'password_hash' => $passwordHash,
-        'tipo_utilizador' => 'VIAJANTE',
-        'estado_conta' => 'ativo',
+        'tipo_perfil' => 'VIAJANTE',
+        'ativo' => 1,
     ]);
 
     $novoId = (int) $pdo->lastInsertId();
@@ -64,7 +64,7 @@ if ($acao === 'registar') {
         'id' => $novoId,
         'nome' => $nome,
         'email' => $email,
-        'tipo_utilizador' => 'VIAJANTE',
+        'tipo_perfil' => 'VIAJANTE',
     ];
 
     header('Location: ../../frontend/index.php');
@@ -77,28 +77,32 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL) || $senha === '') {
 }
 
 $stmt = $pdo->prepare(
-    'SELECT id, nome, email, password_hash, tipo_utilizador, estado_conta
-     FROM Utilizador
+    'SELECT id_utilizador, nome, email, password_hash, tipo_perfil, ativo
+     FROM utilizador
      WHERE email = :email
      LIMIT 1'
 );
 $stmt->execute(['email' => $email]);
-$utilizador = $stmt->fetch();
+$utilizador = $stmt->fetch(PDO::FETCH_ASSOC);
 
 if (!$utilizador || !password_verify($senha, $utilizador['password_hash'])) {
     voltarComErro('entrar', 'E-mail ou palavra-passe incorretos.');
 }
 
-if ($utilizador['estado_conta'] !== 'ativo') {
+if ((int) $utilizador['ativo'] !== 1) {
     voltarComErro('entrar', 'A sua conta não está ativa neste momento.');
 }
 
+// Atualiza último login (opcional, mas útil para auditoria)
+$stmtLogin = $pdo->prepare('UPDATE utilizador SET ultimo_login = NOW() WHERE id_utilizador = :id');
+$stmtLogin->execute(['id' => $utilizador['id_utilizador']]);
+
 session_regenerate_id(true);
 $_SESSION['utilizador'] = [
-    'id' => (int) $utilizador['id'],
+    'id' => (int) $utilizador['id_utilizador'],
     'nome' => $utilizador['nome'],
     'email' => $utilizador['email'],
-    'tipo_utilizador' => $utilizador['tipo_utilizador'],
+    'tipo_perfil' => $utilizador['tipo_perfil'],
 ];
 
 header('Location: ../../frontend/index.php');
