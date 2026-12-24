@@ -1,0 +1,537 @@
+openapi: 3.0.3
+
+info:
+  title: TourVista API (MVP)
+  version: "0.1.0"
+  description: >
+    Contrato inicial da API REST do TourVista para a estrutura
+    HTML/JS + Controllers + Models.
+
+servers:
+  - url: http://localhost:3000/api/v1
+    description: Ambiente local de desenvolvimento
+
+security:
+  - BearerAuth: []
+
+paths:
+  /auth/register:
+    post:
+      summary: Registar utilizador
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterRequest"
+      responses:
+        "201":
+          description: Utilizador criado
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+
+  /auth/login:
+    post:
+      summary: Iniciar sessão
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+      responses:
+        "200":
+          description: Sessão iniciada
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token:
+                    type: string
+                  user:
+                    $ref: "#/components/schemas/User"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  /items:
+    get:
+      summary: Listar catálogo unificado (API externa + fornecedores)
+      security: []
+      parameters:
+        - in: query
+          name: search
+          schema:
+            type: string
+          description: Nome ou localidade
+        - in: query
+          name: destination
+          schema:
+            type: string
+        - in: query
+          name: category
+          schema:
+            type: string
+            example: Gastronomia
+        - in: query
+          name: priceType
+          schema:
+            type: string
+            enum: [FREE, PAID, UNKNOWN]
+      responses:
+        "200":
+          description: Lista normalizada de atrações e eventos
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CatalogItem"
+        "500":
+          $ref: "#/components/responses/ServerError"
+
+  /items/{id}:
+    get:
+      summary: Obter detalhe de atração ou evento
+      security: []
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      responses:
+        "200":
+          description: Detalhe encontrado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CatalogItem"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /provider/items:
+    get:
+      summary: Listar espaços e eventos do fornecedor autenticado
+      responses:
+        "200":
+          description: Itens do fornecedor
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CatalogItem"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+    post:
+      summary: Criar espaço ou evento (perfil PROVIDER)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProviderItemCreate"
+      responses:
+        "201":
+          description: Criado com sucesso
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+
+  /provider/items/{id}:
+    patch:
+      summary: Atualizar espaço ou evento do fornecedor
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProviderItemUpdate"
+      responses:
+        "200":
+          description: Atualizado com sucesso
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    delete:
+      summary: Remover espaço ou evento do fornecedor
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      responses:
+        "200":
+          description: Removido com sucesso
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /trips:
+    get:
+      summary: Listar viagens do viajante autenticado
+      responses:
+        "200":
+          description: Lista de viagens
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Trip"
+    post:
+      summary: Criar viagem
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TripCreate"
+      responses:
+        "201":
+          description: Viagem criada
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+
+  /trips/{id}:
+    get:
+      summary: Obter viagem, itinerário e resumo de orçamento
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      responses:
+        "200":
+          description: Detalhe da viagem
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TripDetail"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /trips/{id}/items:
+    post:
+      summary: Adicionar atividade ao itinerário/agenda
+      parameters:
+        - $ref: "#/components/parameters/IdParam"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TripItemCreate"
+      responses:
+        "201":
+          description: Atividade adicionada
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  parameters:
+    IdParam:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+
+  schemas:
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        nome:
+          type: string
+          example: "Inês Costa"
+        email:
+          type: string
+          format: email
+          example: "ines@example.com"
+        role:
+          type: string
+          enum: [TRAVELER, PROVIDER, ADMIN]
+          example: TRAVELER
+
+    RegisterRequest:
+      type: object
+      required: [nome, email, password, role]
+      properties:
+        nome:
+          type: string
+          maxLength: 120
+        email:
+          type: string
+          format: email
+          maxLength: 190
+        password:
+          type: string
+          minLength: 8
+        role:
+          type: string
+          enum: [TRAVELER, PROVIDER]
+
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+
+    CatalogItem:
+      type: object
+      properties:
+        id:
+          type: string
+          example: "provider-12"
+        sourceType:
+          type: string
+          enum: [EXTERNAL_API, PROVIDER]
+        name:
+          type: string
+          example: "Rota de Sabores do Alentejo"
+        destination:
+          type: string
+          example: "Évora"
+        category:
+          type: string
+          example: "Gastronomia"
+        lat:
+          type: number
+          format: double
+          example: 38.5714
+        lng:
+          type: number
+          format: double
+          example: -7.9077
+        priceStatus:
+          type: string
+          enum: [FREE, PAID, UNKNOWN]
+        avgPrice:
+          type: number
+          nullable: true
+          example: 25.0
+        bookingRequired:
+          type: boolean
+          example: true
+        externalUrl:
+          type: string
+          nullable: true
+
+    ProviderItemCreate:
+      type: object
+      required: [name, destination, category, lat, lng, priceStatus]
+      properties:
+        name:
+          type: string
+          maxLength: 160
+        destination:
+          type: string
+        category:
+          type: string
+        lat:
+          type: number
+          format: double
+        lng:
+          type: number
+          format: double
+        priceStatus:
+          type: string
+          enum: [FREE, PAID, UNKNOWN]
+        avgPrice:
+          type: number
+          nullable: true
+        bookingRequired:
+          type: boolean
+          default: false
+        externalUrl:
+          type: string
+          nullable: true
+
+    ProviderItemUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        category:
+          type: string
+        avgPrice:
+          type: number
+          nullable: true
+        active:
+          type: boolean
+
+    Trip:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 10
+        name:
+          type: string
+          example: "Fim de Semana em Évora"
+        startDate:
+          type: string
+          format: date
+        endDate:
+          type: string
+          format: date
+        groupProfile:
+          type: string
+          enum: [SOLO, COUPLE, FAMILY, FRIENDS]
+        transport:
+          type: string
+          enum: [CAR, PUBLIC_TRANSIT]
+        completed:
+          type: boolean
+          default: false
+
+    TripCreate:
+      type: object
+      required: [name, startDate, endDate, groupProfile, transport]
+      properties:
+        name:
+          type: string
+        startDate:
+          type: string
+          format: date
+        endDate:
+          type: string
+          format: date
+        groupProfile:
+          type: string
+          enum: [SOLO, COUPLE, FAMILY, FRIENDS]
+        transport:
+          type: string
+          enum: [CAR, PUBLIC_TRANSIT]
+        initialBudget:
+          type: number
+          nullable: true
+
+    TripItemCreate:
+      type: object
+      required: [catalogItemId, dayNumber]
+      properties:
+        catalogItemId:
+          type: string
+        dayNumber:
+          type: integer
+          minimum: 1
+        startTime:
+          type: string
+          example: "10:00"
+        durationMin:
+          type: integer
+          minimum: 15
+          default: 90
+        booked:
+          type: boolean
+          default: false
+        priceOverride:
+          type: number
+          nullable: true
+
+    BudgetSummary:
+      type: object
+      properties:
+        initialBudget:
+          type: number
+          nullable: true
+        estimatedTotal:
+          type: number
+        remaining:
+          type: number
+          nullable: true
+        hasUnknownPrices:
+          type: boolean
+
+    TripDetail:
+      allOf:
+        - $ref: "#/components/schemas/Trip"
+        - type: object
+          properties:
+            budget:
+              $ref: "#/components/schemas/BudgetSummary"
+            items:
+              type: array
+              items:
+                $ref: "#/components/schemas/TripItemCreate"
+
+  responses:
+    Unauthorized:
+      description: Autenticação em falta ou inválida
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+                example: "Não autenticado"
+    Forbidden:
+      description: Sem permissão para este recurso ou perfil
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+                example: "Acesso negado"
+    NotFound:
+      description: Recurso não encontrado
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+                example: "Recurso não encontrado"
+    Conflict:
+      description: Conflito de unicidade
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+                example: "Email já registado"
+    Unprocessable:
+      description: Validação falhada
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+                example: "Dados inválidos"
+    ServerError:
+      description: Erro interno
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+                example: "Erro interno do servidor"
