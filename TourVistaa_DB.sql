@@ -350,3 +350,13 @@ CREATE TABLE Sugestao (
     CONSTRAINT fk_sugestao_roteiro FOREIGN KEY (roteiro_id) REFERENCES Roteiro(id),
     CONSTRAINT fk_sugestao_atracao FOREIGN KEY (atracao_id) REFERENCES Atracao(id)
 );
+
+	CREATE TABLE IF NOT EXISTS api_keys (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  api_key VARCHAR(128) NOT NULL UNIQUE,
+  active TINYINT(1) NOT NULL DEFAULT 1,
+  last_used_at DATETIME NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+	INSERT INTO api_keys (api_key, ACTIVE) VALUES ('tourvista-dev-key-123', 1);
